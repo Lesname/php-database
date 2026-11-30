@@ -6,10 +6,10 @@
 
     "doctrine/dbal": "^4.0.0",
 
-    "lesname/value-object": "^0.7.0"
+    "lesname/value-object": "^0.8.0"
   },
   "require-dev": {
-    "lesname/domain": "^0.7.5",
+    "lesname/domain": "^0.8.0",
 
     "squizlabs/php_codesniffer": "^4.0.0",
     "phpunit/phpunit": "^13.0.0",
