@@ -27,7 +27,6 @@ final class SelectApplier implements Applier
     /**
      * @param array<string, string|array<string, string|array<string, string|array<string, string|array<string, string|array<string, string|array<string, string|array<string, string>>>>>>>> $select
      *
-     * @psalm-suppress MixedArgumentTypeCoercion cannot be safely hinted
      * @psalm-pure
      */
     public static function fromNested(array $select): self
