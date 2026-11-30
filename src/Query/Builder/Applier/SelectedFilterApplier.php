@@ -12,6 +12,9 @@ use LesValueObject\Enum\FilterMode;
 use LesValueObject\Number\NumberValueObject;
 use LesValueObject\String\StringValueObject;
 
+/**
+ * @deprecated AbstractSelectedFilter is deprecated so this one follows
+ */
 final class SelectedFilterApplier implements Applier
 {
     /**
