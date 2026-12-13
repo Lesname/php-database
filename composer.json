@@ -6,7 +6,7 @@
 
     "doctrine/dbal": "^4.0.0",
 
-    "lesname/value-object": "^0.8.0"
+    "lesname/value-object": "^0.8.2"
   },
   "require-dev": {
     "lesname/domain": "^0.8.0",
