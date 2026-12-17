@@ -45,14 +45,6 @@ final class ConnectionFactory
                     $name,
                 ),
             );
-        } elseif ($params['charset'] !== 'UTF8MB4') {
-            $this->log(
-                $container,
-                sprintf(
-                    "Charset UTF8MB4 recommended for %s",
-                    $name,
-                ),
-            );
         }
 
         /** @psalm-suppress MixedArgument */
