@@ -10,6 +10,7 @@
   },
   "require-dev": {
     "lesname/domain": "^0.8.0",
+    "lesname/event": "^0.1.0",
 
     "squizlabs/php_codesniffer": "^4.0.0",
     "phpunit/phpunit": "^13.0.0",
