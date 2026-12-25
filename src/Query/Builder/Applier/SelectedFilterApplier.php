@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDatabase\Query\Builder\Applier;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Query\QueryBuilder;
 use LesValueObject\Composite\AbstractSelectedFilter;
 use LesValueObject\Enum\EnumValueObject;
@@ -76,6 +77,7 @@ final class SelectedFilterApplier implements Applier
      *
      * @return array<string>
      */
+    #[NoDiscard]
     private function prepareInKeys(QueryBuilder $builder, iterable $options): array
     {
         $keys = [];

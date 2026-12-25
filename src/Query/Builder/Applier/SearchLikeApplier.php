@@ -12,7 +12,7 @@ final class SearchLikeApplier implements Applier
 {
     // List of words that are common that using a search on it breaks more than it fixes
     // List is mostly made by checking common words in book title's
-    private const SKIP_WORD_LIST = [
+    private const array SKIP_WORD_LIST = [
         'van',
         'een',
         'het',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDatabase\Query\Builder\Applier;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Query\QueryBuilder;
 
 final class SelectApplier implements Applier
@@ -29,6 +30,7 @@ final class SelectApplier implements Applier
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function fromNested(array $select): self
     {
         return new self(self::flatten($select));
@@ -42,6 +44,7 @@ final class SelectApplier implements Applier
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private static function flatten(array $values, string $prefix = ''): array
     {
         $mapped = [];
@@ -73,6 +76,7 @@ final class SelectApplier implements Applier
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function makeSelect(): iterable
     {
         foreach ($this->select as $as => $sql) {

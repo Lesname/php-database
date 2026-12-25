@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDatabase\Query\Builder\Applier;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Query\QueryBuilder;
 
 /**
@@ -23,6 +24,7 @@ final class ChainApplier implements Applier
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function chain(Applier ...$appliers): self
     {
         return new self($appliers);
