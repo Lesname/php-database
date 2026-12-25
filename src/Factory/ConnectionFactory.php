@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace LesDatabase\Factory;
 
 use NoDiscard;
-use Psr\Log\LoggerInterface;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception;
@@ -29,40 +28,8 @@ final class ConnectionFactory
         assert(is_array($config['databases']));
         assert(is_array($config['databases'][$name]));
 
-        $params = $config['databases'][$name];
-
-        if (isset($params['url'])) {
-            $this->log(
-                $container,
-                sprintf(
-                    "Update database connection setup for %s",
-                    $name,
-                ),
-            );
-        } elseif (!isset($params['charset'])) {
-            $this->log(
-                $container,
-                sprintf(
-                    "No charset for %s",
-                    $name,
-                ),
-            );
-        }
-
-        /** @psalm-suppress MixedArgument */
+        /** @psalm-suppress MixedArgumentTypeCoercion */
         // @phpstan-ignore argument.type
-        return DriverManager::getConnection($config['databases'][Connection::class]);
-    }
-
-    /**
-     * @throws ContainerExceptionInterface
-     * @throws NotFoundExceptionInterface
-     */
-    private function log(ContainerInterface $container, string $message): void
-    {
-        /** @var LoggerInterface $logger */
-        $logger = $container->get(LoggerInterface::class);
-
-        $logger->warning($message);
+        return DriverManager::getConnection($config['databases'][$name]);
     }
 }
