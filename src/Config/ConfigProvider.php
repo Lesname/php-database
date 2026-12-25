@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDatabase\Config;
 
+use NoDiscard;
 use Doctrine\DBAL\Connection;
 use LesDatabase\Factory\ConnectionFactory;
 
@@ -17,6 +18,7 @@ final class ConfigProvider
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

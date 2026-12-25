@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDatabase\Query\Builder\Applier\Values;
 
+use NoDiscard;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use LesDatabase\Query\Builder\Applier\Applier;
@@ -26,6 +27,7 @@ abstract class AbstractValuesApplier implements Applier
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function forValues(array $values): static
     {
         return new static($values);
@@ -34,11 +36,13 @@ abstract class AbstractValuesApplier implements Applier
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function forValue(string $field, string|int|bool|float|EnumValueObject|NumberValueObject|StringValueObject|null $value): static
     {
         return new static([$field => $value]);
     }
 
+    #[NoDiscard]
     public function withValue(string $field, string|int|bool|float|EnumValueObject|NumberValueObject|StringValueObject|null $value): self
     {
         $clone = clone $this;
@@ -53,6 +57,7 @@ abstract class AbstractValuesApplier implements Applier
     /**
      * @return array<string, string|int|bool|float|EnumValueObject|NumberValueObject|StringValueObject|null>
      */
+    #[NoDiscard]
     public function getValues(): array
     {
         return $this->values;
@@ -61,6 +66,7 @@ abstract class AbstractValuesApplier implements Applier
     /**
      * @return iterable<string, string>
      */
+    #[NoDiscard]
     protected function getProccessableKeys(QueryBuilder $builder): iterable
     {
         foreach ($this->values as $field => $value) {

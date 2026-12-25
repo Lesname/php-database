@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDatabase\Query\Builder\Applier\Resource;
 
+use NoDiscard;
 use LesDomain\Event\AbstractAggregateEvent as AbstractDomainAggregateEvent;
 use LesEvent\AbstractAggregateEvent;
 use LesDatabase\Query\Builder\Applier\Applier;
@@ -23,6 +24,7 @@ abstract class AbstractResourceApplier implements Applier
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function fromEvent(AbstractDomainAggregateEvent|AbstractAggregateEvent $event): self
     {
         return new static($event->id, $event->occurredOn);

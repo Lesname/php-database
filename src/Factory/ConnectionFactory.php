@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDatabase\Factory;
 
+use NoDiscard;
 use Psr\Log\LoggerInterface;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -19,6 +20,7 @@ final class ConnectionFactory
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container, string $name): Connection
     {
         $config = $container->get('config');
